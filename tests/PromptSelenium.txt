@@ -1,0 +1,41 @@
+Create a Selenium end-to-end test in Java using the Page Object Model (POM) pattern, following our existing framework standards.
+
+Test name: Demo2Test.java
+Location: src/test/java/tests
+
+Flow:
+1. Navigate to https://www.makemytrip.com/
+2. In the "From" field, type "Chennai" and select the exact match from the dropdown.
+3. In the "To" field, type "Bengaluru" and select the exact match from the dropdown.
+4. Click on the departure date picker and select 30 August 2025.
+5. Click the Search button.
+6. Wait until the URL is:
+   https://www.makemytrip.com/flight/search?itinerary=MAA-BLR-30/08/2025&tripType=O&paxType=A-1_C-0_I-0&intl=false&cabinClass=E&lang=eng
+7. On the search results page, capture all displayed price values (including when clicking the ">" button to load more dates) into a list.
+8. Determine the lowest fare from the list and click on that fare.
+9. Verify that the selected fare’s flight card is present, then click "View Prices".
+10. Wait for the pop-up and verify it contains the text: "Flight Details and Fare Options available for you!".
+11. Verify the selected fare’s flight card is present, then click "Book Now".
+12. Navigate to:
+    https://www.makemytrip.com/flight/reviewDetails/?itineraryId=c99d4299ab208129a7de7114c285d5fee1c485f5&cur=INR&ccde=IN&crId=4c957bfa-1882-47f6-8662-18033e6b8c61&rKey=RKEY%3Ae0e866cb-3e26-4d71-bda7-764462fda887%3A12_0&userCurrency=INR&xflt=eyJjIjoiRSIsInAiOiJBLTFfQy0wX0ktMCIsInQiOiIiLCJzIjoiTUFBLUJMUi0yMDI1MDkwMiIsIkl0aW5lcmFyeUlkIjoiTUFBLUJMUi0wMi8wOS8yMDI1IiwiVHJpcFR5cGUiOiJPIiwiUGF4VHlwZSI6IkEtMV9DLTBfSS0wIiwiSW50bCI6ZmFsc2UsIkNhYmluQ2xhc3MiOiJFIiwiQ2NkZSI6ImluIiwiUGZ0IjoiIiwiUGFmcyI6IiIsIkZvcndhcmRGbG93UmVxdWlyZWQiOnRydWUsIkNtcElkIjoiIn0%3D
+13. Verify the page title is "Complete your booking".
+14. Select the checkbox "Yes, Secure my trip."
+15. Click "+ ADD NEW ADULT" under Traveller Details.
+16. Enter first name, last name, select Male, and enter Mobile No: 9876543210 and Email: demo@gmail.com.
+17. Under "Booking details will be sent to", enter Mobile No: 9876543210 and Email: demo@gmail.com.
+18. Select the checkbox "Confirm and save billing details to your profile".
+19. Click the Continue button.
+20. Wait for the pop-up and verify it contains the text: "Review Details".
+21. Click the Confirm button.
+22. Continue through "Your State" section.
+23. Continue through "Seats & Meals" section.
+24. Continue through "Cabs" section.
+25. Verify the "Proceed to Pay" button is visible.
+
+Requirements:
+- Use Selenium WebDriver with Java.
+- Implement Page Object Model: create separate classes for each page (e.g., HomePage, SearchResultsPage, BookingPage, PaymentPage).
+- Use explicit locators based on actual DOM inspection.
+- Use TestNG for assertions and test execution.
+- Use WebDriverWait for waits instead of Thread.sleep.
+- Follow Maven + VS Code project structure.

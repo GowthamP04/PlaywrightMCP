@@ -1,0 +1,30 @@
+Create a Playwright end-to-end test in JavaScript using the Page Object Model (POM) pattern, following existing framework standards.
+
+Test name: demo1.spec.ts  
+Location: tests folder
+
+Steps:
+1. Navigate to https://rahulshettyacademy.com/client/#/auth/login
+2. Enter username: student1@gail.com
+3. Enter password: Test@123
+4. Click the Login button
+5. Wait until URL is https://rahulshettyacademy.com/client/#/dashboard/dash
+6. Verify that the product "ADIDAS ORIGINAL" is visible on the page
+7. Click "Add To Cart" for "ADIDAS ORIGINAL"
+8. Wait for page load, then click the Cart button in the header
+9. Wait until URL is https://rahulshettyacademy.com/client/#/dashboard/cart
+10. Click "Buy Now" for "ADIDAS ORIGINAL"
+11. Wait until URL is https://rahulshettyacademy.com/client/#/dashboard/order?prop=%5B%2268a864dfb01c5d7abb27e636%22%5D
+12. In the country selection field, type "india" and select the exact match "india" from the dropdown (ignore partial matches)
+13. Click the "Place Order" button
+14. Wait until URL is https://rahulshettyacademy.com/client/#/dashboard/thanks?prop=%5B%2268aa7923d2e3f0f153c3fe1c%22%5D
+15. Verify that the text "Thankyou for the order." is displayed
+
+Requirements:
+- Use separate Page Object classes for LoginPage, DashboardPage, and CheckoutPage
+- Use Playwright test runner with JavaScript
+- Use explicit locators based on actual DOM inspection
+- Use expect assertions for verifications
+- Wait for navigation using waitForURL where applicable
+- Follow existing naming and folder conventions
+- make sure that framework standard and to create that separate class each test
